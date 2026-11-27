@@ -174,8 +174,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   background:var(--bg);border:1.5px solid var(--border);
   font-weight:600;font-size:.85rem;transition:all .15s;cursor:pointer;
 }
-.unit-chip.paid{background:rgba(22,163,74,.12);border-color:var(--success);color:var(--success)}
-.unit-chip.debt{background:rgba(220,38,38,.1);border-color:var(--danger);color:var(--danger)}
+.unit-chip.paid{background:rgba(22,163,74,.2);border-color:var(--success);color:var(--success);font-weight:800}
+.unit-chip.debt{background:rgba(220,38,38,.2);border-color:var(--danger);color:var(--danger);font-weight:800;box-shadow:0 0 0 2px rgba(220,38,38,.12)}
+.unit-chip.paid .cnt{color:var(--success)}.unit-chip.debt .cnt{color:var(--danger)}
+.legend{display:flex;gap:8px;margin-bottom:10px}
+
 .unit-chip .cnt{font-size:.7rem;color:var(--muted);font-weight:400;display:block;margin-top:2px}
 
 /* Month Tabs */
@@ -267,7 +270,56 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 
 /* Jalali date row */
 .date-row{display:flex;gap:8px}
-.date-row select{flex:1}
+.date-row select{flex:1;min-width:0;padding:12px 8px 12px 26px;background-position:left 8px center;font-size:.92rem}
+
+/* Dashboard v1.3 */
+.year-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.year-bar .yr{font-weight:800;font-size:1.25rem}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.month-grid .month-tab{position:relative;text-align:center;padding:13px 6px;border-radius:14px;font-size:.9rem}
+.month-tab.now{border-color:var(--primary);color:var(--primary)}
+.month-tab.active.now{color:#fff}
+.month-tab .dot{position:absolute;top:7px;left:9px;width:6px;height:6px;border-radius:50%;background:var(--warning)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;padding:11px 6px;border-radius:10px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.seg button.on.inc{background:var(--success);color:#fff}
+.seg button.on.exp{background:var(--danger);color:#fff}
+.tx-total{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--primary-soft);font-weight:700;font-size:.9rem}
+.amt-in{color:var(--success);font-weight:700}.amt-out{color:var(--danger);font-weight:700}
+.rtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);font-weight:700;font-size:.9rem}
+.rtile span{font-size:1.6rem}
+.rtile.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+/* PDF report (fixed light colors) */
+.rpt-page{position:relative;width:794px;height:1123px;background:#fff;color:#0f172a;font-family:'Vazirmatn FD','Vazirmatn',sans-serif;direction:rtl;overflow:hidden;margin:0}
+.rpt-page *{box-sizing:border-box}
+.rh{height:140px;background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;display:flex;align-items:center;gap:18px;padding:0 32px}
+.rh-logo{width:76px;height:76px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;flex-shrink:0}
+.rh-logo img{width:100%;height:100%;object-fit:cover}
+.rh-tx{flex:1}.rh-b{font-size:15px;opacity:.85}.rh-t{font-size:28px;font-weight:800;margin:2px 0}.rh-s{font-size:14px;color:#bfdbfe}
+.rh-d{font-size:12px;text-align:left;color:#bfdbfe;line-height:1.8}.rh-d b{color:#fff;font-size:14px}
+.rh2{height:56px;background:#1e3a8a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-size:13px}
+.rb{padding:24px 32px}
+.rf{position:absolute;bottom:0;right:0;left:0;height:44px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-size:11px;color:#64748b}
+.rc-row{display:flex;gap:12px;height:96px;margin-bottom:20px}
+.rc{flex:1;border-radius:14px;padding:12px 14px;border:1px solid #e2e8f0;border-top-width:4px;background:#f8fafc}
+.rc-g{border-top-color:#16a34a}.rc-r{border-top-color:#dc2626}.rc-b{border-top-color:#2563eb}.rc-o{border-top-color:#f59e0b}
+.rc-l{font-size:12px;color:#64748b}.rc-v{font-size:19px;font-weight:800;margin-top:6px}.rc-u{font-size:11px;color:#94a3b8}
+.rt-title{height:34px;margin-bottom:10px;display:flex;align-items:center;font-weight:800;font-size:15px;color:#1e3a8a;border-right:4px solid #2563eb;padding-right:10px}
+.rt-box{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:22px}
+.rt{width:100%;border-collapse:collapse;table-layout:fixed}
+.rt th{height:38px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;padding:0 8px;white-space:nowrap}
+.rt td{height:34px;padding:0 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #eef2f7}
+.rt tbody tr:nth-child(even) td{background:#f8fafc}
+.rt tr.tot td{background:#dbeafe!important;font-weight:800;color:#1e3a8a;border-top:2px solid #93c5fd}
+.rn{height:80px;display:flex;flex-direction:column}.rn div:last-child{flex:1;display:flex;align-items:center;justify-content:center;border:1.5px dashed #cbd5e1;border-radius:10px;color:#94a3b8;font-size:12px}
+.g{color:#16a34a;font-weight:700}.r{color:#dc2626;font-weight:700}.b{color:#2563eb;font-weight:700}
+.rp{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.rp-g{background:#dcfce7;color:#15803d}.rp-r{background:#fee2e2;color:#b91c1c}.rp-b{background:#dbeafe;color:#1d4ed8}.rp-o{background:#fef3c7;color:#b45309}
+.date-btn{display:flex;justify-content:space-between;align-items:center;text-align:right;font-weight:600;cursor:pointer}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-grid button{padding:11px 0;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-weight:600}
+.day-grid button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
 </style>
 </head>
 <body>
@@ -293,13 +345,13 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   </div>
   <button class="nav-item active" data-nav="dashboard" onclick="nav('dashboard')"><span class="ico">🏠</span> داشبورد</button>
   <button class="nav-item" data-nav="units" onclick="nav('units')"><span class="ico">🏢</span> واحدها</button>
-  <button class="nav-item" data-nav="bills" onclick="nav('bills')"><span class="ico">📄</span> قبض‌ها (هزینه‌ها)</button>
-  <button class="nav-item" data-nav="payments" onclick="nav('payments')"><span class="ico">💰</span> پرداخت‌ها (درآمد)</button>
+  <button class="nav-item" data-nav="bills" onclick="nav('bills')"><span class="ico">📤</span> پرداختی‌ها</button>
+  <button class="nav-item" data-nav="payments" onclick="nav('payments')"><span class="ico">📥</span> دریافتی‌ها</button>
   <button class="nav-item" data-nav="reminders" onclick="nav('reminders')"><span class="ico">🔔</span> یادآوری‌ها</button>
   <button class="nav-item" data-nav="reports" onclick="nav('reports')"><span class="ico">📊</span> گزارش‌ها</button>
   <button class="nav-item" data-nav="settings" onclick="nav('settings')"><span class="ico">⚙️</span> تنظیمات</button>
   <div class="divider"></div>
-  <div class="hint">نسخه ۱.۲ • داده‌ها روی همین دستگاه ذخیره می‌شود</div>
+  <div class="hint">نسخه ۱.۳ • داده‌ها روی همین دستگاه ذخیره می‌شود</div>
 </nav>
 
 <!-- MAIN -->
@@ -307,35 +359,36 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 
   <!-- Dashboard -->
   <section class="section active" id="sec-dashboard">
-    <!-- Year/Month Selector -->
-    <div class="card" style="padding:12px">
-      <div class="row" style="align-items:center;margin-bottom:10px">
-        <div style="flex:0.4">
-          <select class="input" id="dashYear" onchange="onDashYearChange(this.value)" style="padding:8px;font-size:.9rem"></select>
-        </div>
-        <div style="flex:1;font-weight:700;text-align:left;color:var(--muted);font-size:.9rem">
-          گزارش ماهانه
-        </div>
-      </div>
-      <div class="month-scroll" id="monthTabs"></div>
-    </div>
     <div class="stats">
-      <div class="stat"><div class="stat-label">موجودی صندوق (کل)</div><div class="stat-value blue" id="stFund">۰</div></div>
+      <div class="stat"><div class="stat-label" id="lblFund">موجودی صندوق</div><div class="stat-value blue" id="stFund">۰</div></div>
       <div class="stat"><div class="stat-label">کل بدهی واحدها</div><div class="stat-value red" id="stDebt">۰</div></div>
-      <div class="stat"><div class="stat-label">دریافتی این ماه</div><div class="stat-value green" id="stMonthIncome">۰</div></div>
-      <div class="stat"><div class="stat-label">پرداختی این ماه</div><div class="stat-value" id="stMonthExpense">۰</div></div>
+      <div class="stat"><div class="stat-label" id="lblIncome">دریافتی‌ها</div><div class="stat-value green" id="stMonthIncome">۰</div></div>
+      <div class="stat"><div class="stat-label" id="lblExpense">پرداختی‌ها</div><div class="stat-value red" id="stMonthExpense">۰</div></div>
     </div>
 
     <div class="card">
-      <div class="card-title">📌 وضعیت واحدها (تا پایان این ماه)</div>
+      <div class="card-title">📌 وضعیت واحدها</div>
+      <div class="hint" id="unitStatusLbl" style="margin:0 0 10px"></div>
+      <div class="legend"><span class="badge badge-red">● بدهکار</span><span class="badge badge-green">● تسویه</span></div>
       <div class="unit-grid" id="unitOverview"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">📅 تراکنش‌های ماه انتخاب شده</div>
-      <div class="row" style="margin-bottom:12px">
-        <button class="btn btn-soft" id="btnShowIncome" onclick="toggleMonthView('income')">دریافتی‌ها</button>
-        <button class="btn btn-ghost" id="btnShowExpense" onclick="toggleMonthView('expense')">پرداختی‌ها</button>
+      <div class="card-title">📆 انتخاب ماه</div>
+      <div class="year-bar">
+        <button class="btn btn-soft btn-sm" onclick="setDashYear(-1)">▶ سال قبل</button>
+        <span class="yr" id="dashYearLbl"></span>
+        <button class="btn btn-soft btn-sm" onclick="setDashYear(1)">سال بعد ◀</button>
+      </div>
+      <div class="month-grid" id="monthTabs"></div>
+      <div class="hint" style="margin:0">با لمس هر ماه، وضعیت واحدها و تراکنش‌های همان ماه نمایش داده می‌شود.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="txTitle">📅 تراکنش‌های ماه</div>
+      <div class="seg">
+        <button id="btnShowIncome" onclick="toggleMonthView('income')">دریافتی‌ها</button>
+        <button id="btnShowExpense" onclick="toggleMonthView('expense')">پرداختی‌ها</button>
       </div>
       <div id="monthTransactions"></div>
     </div>
@@ -361,9 +414,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   <!-- Bills (Expenses) -->
   <section class="section" id="sec-bills">
     <div class="card">
-      <div class="card-title">➕ ثبت هزینه (قبض)</div>
-      <div class="field"><label>عنوان قبض</label><input class="input" id="bTitle" placeholder="مثلاً شارژ آبان"></div>
-      <div class="field"><label>مبلغ کل (تومان)</label><input class="input" id="bAmount" type="number" placeholder="مثلاً 1200000"></div>
+      <div class="card-title">➕ ثبت پرداختی (هزینه)</div>
+      <div class="field"><label>عنوان پرداختی</label><input class="input" id="bTitle" placeholder="مثلاً قبض برق راه‌پله"></div>
+      <div class="field"><label>مبلغ کل (تومان)</label><input class="input" id="bAmount" type="text" inputmode="numeric" placeholder="مثلاً 1200000"></div>
       <div class="field">
         <label>روش تقسیم</label>
         <select class="input" id="bSplit" onchange="toggleManual()">
@@ -375,23 +428,24 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
       <div class="field">
         <label>محل پرداخت</label>
         <select class="input" id="bSource">
-          <option value="units">از واحدها (به بدهی واحدها اضافه می‌شود)</option>
+          <option value="units">از محل پرداخت واحدها (به بدهی واحدها اضافه می‌شود)</option>
           <option value="fund">از صندوق ساختمان (نقدینگی)</option>
         </select>
       </div>
       <div class="field">
-        <label>تاریخ ثبت هزینه</label>
-        <div class="date-row">
+        <label>تاریخ پرداخت</label>
+        <button type="button" class="input date-btn" id="bDateBtn" onclick="openDatePicker('b')"></button>
+        <div class="date-row" style="display:none">
           <select class="input" id="bYear"></select>
           <select class="input" id="bMonth"></select>
           <select class="input" id="bDay"></select>
         </div>
       </div>
       <div id="manualBox" style="display:none"></div>
-      <button class="btn btn-primary btn-block" onclick="addBill()">ثبت هزینه</button>
+      <button class="btn btn-primary btn-block" onclick="addBill()">ثبت پرداختی</button>
     </div>
     <div class="card">
-      <div class="card-title">📄 لیست هزینه‌ها</div>
+      <div class="card-title">📤 لیست پرداختی‌ها</div>
       <div id="billsList"></div>
     </div>
   </section>
@@ -399,22 +453,23 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   <!-- Payments (Income) -->
   <section class="section" id="sec-payments">
     <div class="card">
-      <div class="card-title">💰 ثبت دریافت از واحد</div>
+      <div class="card-title">📥 ثبت دریافتی از واحد</div>
       <div class="field"><label>واحد</label><select class="input" id="pUnit"></select></div>
-      <div class="field"><label>مبلغ دریافتی (تومان)</label><input class="input" id="pAmount" type="number"></div>
+      <div class="field"><label>مبلغ دریافتی (تومان)</label><input class="input" id="pAmount" type="text" inputmode="numeric"></div>
       <div class="field">
         <label>تاریخ دریافت</label>
-        <div class="date-row">
+        <button type="button" class="input date-btn" id="pDateBtn" onclick="openDatePicker('p')"></button>
+        <div class="date-row" style="display:none">
           <select class="input" id="pYear"></select>
           <select class="input" id="pMonth"></select>
           <select class="input" id="pDay"></select>
         </div>
       </div>
       <div class="field"><label>توضیح (اختیاری)</label><input class="input" id="pNote"></div>
-      <button class="btn btn-primary btn-block" onclick="addPayment()">ثبت دریافت</button>
+      <button class="btn btn-primary btn-block" onclick="addPayment()">ثبت دریافتی</button>
     </div>
     <div class="card">
-      <div class="card-title">🧾 تاریخچه دریافتی‌ها</div>
+      <div class="card-title">📥 تاریخچه دریافتی‌ها</div>
       <div id="paymentsList"></div>
     </div>
   </section>
@@ -431,16 +486,18 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   <section class="section" id="sec-reports">
     <div class="card">
       <div class="card-title">📊 گزارش‌گیری PDF</div>
-      <div class="field">
-        <label>نوع گزارش</label>
-        <select class="input" id="rType">
-          <option value="full_month">گزارش کامل ماه جاری</option>
-          <option value="debtors">لیست بدهکاران (کل)</option>
-          <option value="fund">گردش صندوق (کل)</option>
-          <option value="full">گزارش جامع (تمام سال)</option>
-        </select>
+      <div class="rtiles">
+        <button class="rtile on" data-t="full_month" onclick="pickReport('full_month')"><span>📅</span>گزارش ماهانه</button>
+        <button class="rtile" data-t="yearly" onclick="pickReport('yearly')"><span>🗓️</span>گزارش سالانه</button>
+        <button class="rtile" data-t="debtors" onclick="pickReport('debtors')"><span>⚠️</span>بدهکاران</button>
+        <button class="rtile" data-t="fund" onclick="pickReport('fund')"><span>🏦</span>گردش صندوق</button>
       </div>
-      <button class="btn btn-primary btn-block" onclick="exportPDF()">📥 دانلود PDF</button>
+      <div id="rPeriod" class="row" style="margin-top:16px">
+        <div class="field" id="rMonthWrap"><label>ماه</label><select class="input" id="rMonth"></select></div>
+        <div class="field"><label>سال</label><select class="input" id="rYear"></select></div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="exportPDF()">📥 دانلود گزارش PDF</button>
+      <div class="hint">گزارش با جدول‌بندی و صفحه‌بندی A4 ساخته می‌شود. بار اول برای ساخت PDF به اینترنت نیاز است.</div>
     </div>
   </section>
 
@@ -490,7 +547,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
 /* =========================================================
@@ -602,29 +659,18 @@ function loadDB(){
       DB.bills = p.bills || [];
       DB.payments = p.payments || [];
       DB.settings = Object.assign(DB.settings, p.settings || {});
-      
-      // مهاجرت داده‌های قدیمی (اگر تاریخ ندارند، تاریخ امروز را بگیرند)
-      const today = todayJalali();
-      
+      // Migrate old data if needed (check if bills have jy/jm/jd)
       DB.bills.forEach(b => {
-        if(!b.jy || !b.jm || !b.jd){
+        if(!b.jy){
           const d = new Date(b.createdAt || Date.now());
           const j = gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
           b.jy = j.jy; b.jm = j.jm; b.jd = j.jd;
         }
       });
-      
-      DB.payments.forEach(pay => {
-        if(!pay.jy || !pay.jm || !pay.jd){
-          const d = new Date(pay.createdAt || Date.now());
-          const j = gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
-          pay.jy = j.jy; pay.jm = j.jm; pay.jd = j.jd;
-        }
-      });
     }
   }catch(e){ console.warn('loadDB error', e); }
   applySettings();
-  // حذف فراخوانی renderAll از اینجا، چون boot خودش انجام میده
+  renderAll();
 }
 function saveDB(){
   try{ localStorage.setItem('sakhteman_db', JSON.stringify(DB)); }
@@ -669,7 +715,6 @@ function nav(id){
   document.querySelectorAll('.nav-item').forEach(n => {
     n.classList.toggle('active', n.dataset.nav === id);
   });
-  // فقط در داشبورد و پرداخت‌ها FAB نمایش داده شود
   document.getElementById('fab').style.display = (id === 'dashboard' || id === 'payments') ? 'grid' : 'none';
   closeDrawer();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -746,6 +791,22 @@ function deleteUnit(id){
 /* =========================================================
    BILLS (Expenses)
 ========================================================= */
+function toNum(v){
+  const s = String(v || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬،\s]/g, '');
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+function readDate(p){
+  let y = parseInt(document.getElementById(p + 'Year').value, 10);
+  let m = parseInt(document.getElementById(p + 'Month').value, 10);
+  let d = parseInt(document.getElementById(p + 'Day').value, 10);
+  if(!y || !m || !d){
+    const t = todayJalali();
+    fillSpecificDate(p + 'Year', p + 'Month', p + 'Day', t);
+    y = t.jy; m = t.jm; d = t.jd;
+  }
+  return { y, m, d };
+}
 function toggleManual(){
   const mode = document.getElementById('bSplit').value;
   const box = document.getElementById('manualBox');
@@ -757,20 +818,18 @@ function toggleManual(){
   }
   box.innerHTML = DB.units.map(u =>
     '<div class="manual-row"><span class="lbl">واحد ' + u.num + '</span>' +
-    '<input class="input" type="number" id="man-' + u.id + '" placeholder="مبلغ" value="0"></div>'
+    '<input class="input" type="text" inputmode="numeric" id="man-' + u.id + '" placeholder="مبلغ" value="0"></div>'
   ).join('');
   box.style.display = 'block';
 }
 function addBill(){
   const title = document.getElementById('bTitle').value.trim();
-  const amount = parseFloat(document.getElementById('bAmount').value);
+  const amount = toNum(document.getElementById('bAmount').value);
   const split = document.getElementById('bSplit').value;
   const source = document.getElementById('bSource').value;
-  const y = parseInt(document.getElementById('bYear').value, 10);
-  const m = parseInt(document.getElementById('bMonth').value, 10);
-  const d = parseInt(document.getElementById('bDay').value, 10);
+  const { y, m, d } = readDate('b');
 
-  if(!title) return toast('عنوان قبض را وارد کنید');
+  if(!title) return toast('عنوان پرداختی را وارد کنید');
   if(!amount || amount <= 0) return toast('مبلغ معتبر نیست');
   if(!y || !m || !d) return toast('تاریخ معتبر نیست');
   if(DB.units.length === 0) return toast('ابتدا واحد اضافه کنید');
@@ -780,7 +839,7 @@ function addBill(){
     let sum = 0;
     DB.units.forEach(u => {
       const el = document.getElementById('man-' + u.id);
-      const v = el ? (parseFloat(el.value) || 0) : 0;
+      const v = el ? toNum(el.value) : 0;
       shares[u.id] = v; sum += v;
     });
     if(Math.abs(sum - amount) > 1){
@@ -802,10 +861,10 @@ function addBill(){
   document.getElementById('manualBox').style.display = 'none';
 
   saveDB(); renderAll();
-  toast('هزینه ثبت شد');
+  toast('پرداختی ثبت شد');
 }
 function deleteBill(id){
-  if(!confirm('این قبض حذف شود؟')) return;
+  if(!confirm('این پرداختی حذف شود؟')) return;
   DB.bills = DB.bills.filter(b => b.id !== id);
   saveDB(); renderAll();
   toast('حذف شد');
@@ -820,12 +879,7 @@ function fillDateSelects(){
   fillSpecificDate('pYear','pMonth','pDay', today);
   // Bill Date
   fillSpecificDate('bYear','bMonth','bDay', today);
-  // Dashboard Year
-  const dy = document.getElementById('dashYear');
-  const years = [];
-  for(let y = today.jy - 2; y <= today.jy + 1; y++) years.push(y);
-  dy.innerHTML = years.map(y => '<option value="' + y + '">' + faNum(y) + '</option>').join('');
-  dy.value = today.jy;
+  fillReportSelects();
 }
 function fillSpecificDate(yId, mId, dId, today){
   const ySel = document.getElementById(yId);
@@ -840,6 +894,38 @@ function fillSpecificDate(yId, mId, dId, today){
   mSel.value = today.jm;
   refreshDaySelect(yId, mId, dId);
   dSel.value = Math.min(today.jd, dSel.options.length);
+  updateDateBtn(yId.charAt(0));
+}
+let PK = null;
+function setSel(id, v){
+  const el = document.getElementById(id);
+  if(![...el.options].some(o => o.value == v)){
+    const o = document.createElement('option'); o.value = v; o.textContent = faNum(v); el.appendChild(o);
+  }
+  el.value = v;
+}
+function updateDateBtn(p){
+  const b = document.getElementById(p + 'DateBtn'); if(!b) return;
+  const y = document.getElementById(p + 'Year').value, m = document.getElementById(p + 'Month').value, d = document.getElementById(p + 'Day').value;
+  b.innerHTML = '<span>' + faNum(d) + ' ' + JALALI_MONTHS[m-1] + ' ' + faNum(y) + '</span><span>📅</span>';
+}
+function openDatePicker(p){ const t = readDate(p); PK = { p, y:t.y, m:t.m, d:t.d }; drawPicker(); }
+function drawPicker(){
+  const len = jalaliMonthLength(PK.y, PK.m); if(PK.d > len) PK.d = len;
+  let days = '';
+  for(let i = 1; i <= len; i++) days += '<button type="button" class="' + (i === PK.d ? 'on' : '') + '" onclick="pkDay(' + i + ')">' + faNum(i) + '</button>';
+  openModal('انتخاب تاریخ',
+    '<div class="year-bar"><button class="btn btn-soft btn-sm" onclick="pkYear(-1)">▶</button><span class="yr">' + faNum(PK.y) + '</span><button class="btn btn-soft btn-sm" onclick="pkYear(1)">◀</button></div>' +
+    '<div class="month-grid">' + JALALI_MONTHS.map((n,i) => '<button class="month-tab' + (PK.m === i+1 ? ' active' : '') + '" onclick="pkMonth(' + (i+1) + ')">' + n + '</button>').join('') + '</div>' +
+    '<div class="day-grid">' + days + '</div>');
+}
+function pkYear(x){ PK.y += x; drawPicker(); }
+function pkMonth(m){ PK.m = m; drawPicker(); }
+function pkDay(d){
+  const p = PK.p; PK.d = d;
+  setSel(p + 'Year', PK.y); setSel(p + 'Month', PK.m);
+  refreshDaySelect(p + 'Year', p + 'Month', p + 'Day'); setSel(p + 'Day', d);
+  updateDateBtn(p); closeModal();
 }
 function refreshDaySelect(yId, mId, dId){
   const y = parseInt(document.getElementById(yId).value, 10);
@@ -858,11 +944,9 @@ function refreshDaySelect(yId, mId, dId){
 
 function addPayment(){
   const unitId = document.getElementById('pUnit').value;
-  const amount = parseFloat(document.getElementById('pAmount').value);
+  const amount = toNum(document.getElementById('pAmount').value);
   const note = document.getElementById('pNote').value.trim();
-  const y = parseInt(document.getElementById('pYear').value, 10);
-  const m = parseInt(document.getElementById('pMonth').value, 10);
-  const d = parseInt(document.getElementById('pDay').value, 10);
+  const { y, m, d } = readDate('p');
 
   if(!unitId) return toast('واحد را انتخاب کنید');
   if(!amount || amount <= 0) return toast('مبلغ معتبر نیست');
@@ -878,10 +962,10 @@ function addPayment(){
   document.getElementById('pNote').value = '';
 
   saveDB(); renderAll();
-  toast('دریافت ثبت شد');
+  toast('دریافتی ثبت شد');
 }
 function deletePayment(id){
-  if(!confirm('این پرداخت حذف شود؟')) return;
+  if(!confirm('این دریافتی حذف شود؟')) return;
   DB.payments = DB.payments.filter(p => p.id !== id);
   saveDB(); renderAll();
   toast('حذف شد');
@@ -980,98 +1064,73 @@ function renderAll(){
   saveDB();
 }
 
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyD = x => x.jy*10000 + x.jm*100 + x.jd;
+const sumA = a => a.reduce((t,x) => t + x.amount, 0);
+
 function renderDashboard(){
-  const ySel = document.getElementById('dashYear');
-  
-  // اگر مقدار سال تغییر کرده، آن را سینک کن
-  if (ySel && ySel.value) {
-    dashState.year = parseInt(ySel.value, 10);
-  }
+  const y = dashState.year, m = dashState.month;
+  if(!y || !m) return;
+  const mn = JALALI_MONTHS[m-1];
+  document.getElementById('dashYearLbl').textContent = faNum(y);
 
-  // اگر ماه هنوز انتخاب نشده، ماه جاری را انتخاب کن
-  if (!dashState.month) {
-    dashState.month = todayJalali().jm;
-  }
-  
-  // رندر تب‌های ماه
-  const tabs = document.getElementById('monthTabs');
-  tabs.innerHTML = JALALI_MONTHS.map((m, i) => {
-    return '<button class="month-tab ' + (dashState.month === i+1 ? 'active' : '') + 
-           '" onclick="setDashMonth(' + (i+1) + ')">' + m + '</button>';
-  }).join('');
+  const has = new Set([...DB.payments, ...DB.bills].filter(x => x.jy === y).map(x => x.jm));
+  const cur = todayJalali();
+  document.getElementById('monthTabs').innerHTML = JALALI_MONTHS.map((n, i) =>
+    '<button class="month-tab' + (m === i+1 ? ' active' : '') + (cur.jy === y && cur.jm === i+1 ? ' now' : '') +
+    '" onclick="setDashMonth(' + (i+1) + ')">' + n + (has.has(i+1) ? '<i class="dot"></i>' : '') + '</button>').join('');
 
-  // محاسبه تاریخ پایان ماه انتخاب شده
-  const selectedYear = dashState.year;
-  const selectedMonth = dashState.month;
-  const upTo = { jy: selectedYear, jm: selectedMonth, jd: jalaliMonthLength(selectedYear, selectedMonth) };
-  
-  // آپدیت آمار
-  document.getElementById('stFund').textContent = fmt(fundBalance());
+  const upTo = { jy: y, jm: m, jd: jalaliMonthLength(y, m) };
+  const inc = DB.payments.filter(p => p.jy === y && p.jm === m).sort((a,b) => keyD(b)-keyD(a) || b.createdAt-a.createdAt);
+  const exp = DB.bills.filter(b => b.jy === y && b.jm === m).sort((a,b) => keyD(b)-keyD(a) || b.createdAt-a.createdAt);
+
+  document.getElementById('lblFund').textContent = 'موجودی صندوق (تا پایان ' + mn + ')';
+  document.getElementById('lblIncome').textContent = 'دریافتی‌های ' + mn;
+  document.getElementById('lblExpense').textContent = 'پرداختی‌های ' + mn;
+  document.getElementById('stFund').textContent = fmt(fundBalance(upTo));
   document.getElementById('stDebt').textContent = fmt(totalDebt(upTo));
-  
-  const monthIncome = DB.payments.filter(p => p.jy === selectedYear && p.jm === selectedMonth).reduce((s,p)=>s+p.amount, 0);
-  const monthExpense = DB.bills.filter(b => b.jy === selectedYear && b.jm === selectedMonth).reduce((s,b)=>s+b.amount, 0);
-  
-  document.getElementById('stMonthIncome').textContent = fmt(monthIncome);
-  document.getElementById('stMonthExpense').textContent = fmt(monthExpense);
+  document.getElementById('stMonthIncome').textContent = fmt(sumA(inc));
+  document.getElementById('stMonthExpense').textContent = fmt(sumA(exp));
 
-  // آپدیت وضعیت واحدها
+  document.getElementById('unitStatusLbl').textContent = 'وضعیت بدهی واحدها تا پایان ' + mn + ' ' + faNum(y);
   const ov = document.getElementById('unitOverview');
-  if(DB.units.length === 0){
-    ov.innerHTML = '<div class="empty"><div class="ico">🏢</div>هنوز واحدی اضافه نشده</div>';
-  } else {
-    ov.innerHTML = DB.units.map(u => {
-      const d = unitDebt(u.id, upTo);
-      const cls = d > 0 ? 'debt' : 'paid';
-      return '<div class="unit-chip ' + cls + '">' + u.num +
-        '<span class="cnt">' + (d>0 ? fmt(d) + ' بدهی' : 'تسویه') + '</span></div>';
-    }).join('');
-  }
+  ov.innerHTML = DB.units.length ? DB.units.map(u => {
+    const d = unitDebt(u.id, upTo);
+    return '<div class="unit-chip ' + (d > 0 ? 'debt' : 'paid') + '">' + esc(u.num) +
+      '<span class="cnt">' + (d > 0 ? fmt(d) + ' بدهی' : 'تسویه') + '</span></div>';
+  }).join('') : '<div class="empty"><div class="ico">🏢</div>هنوز واحدی اضافه نشده</div>';
 
-  // لیست تراکنش‌ها
-  renderMonthTransactions(selectedYear, selectedMonth);
+  const v = dashState.view;
+  const bi = document.getElementById('btnShowIncome'), be = document.getElementById('btnShowExpense');
+  bi.className = 'inc' + (v === 'income' ? ' on' : ''); be.className = 'exp' + (v === 'expense' ? ' on' : '');
+  bi.textContent = 'دریافتی‌ها (' + faNum(inc.length) + ')'; be.textContent = 'پرداختی‌ها (' + faNum(exp.length) + ')';
+  document.getElementById('txTitle').textContent = '📅 ' + (v === 'income' ? 'دریافتی‌های ' : 'پرداختی‌های ') + mn + ' ' + faNum(y);
+  renderMonthTransactions(inc, exp);
 }
+function setDashMonth(m){ dashState.month = m; renderDashboard(); }
+function setDashYear(d){ dashState.year += d; renderDashboard(); }
+function toggleMonthView(v){ dashState.view = v; renderDashboard(); }
 
-function onDashYearChange(val) {
-  dashState.year = parseInt(val, 10);
-  renderDashboard();
-}
-
-function setDashMonth(m){
-  dashState.month = m;
-  renderDashboard();
-}
-function toggleMonthView(v){
-  dashState.view = v;
-  document.getElementById('btnShowIncome').className = v === 'income' ? 'btn btn-soft' : 'btn btn-ghost';
-  document.getElementById('btnShowExpense').className = v === 'expense' ? 'btn btn-soft' : 'btn btn-ghost';
-  renderDashboard();
-}
-
-function renderMonthTransactions(y, m){
+function renderMonthTransactions(inc, exp){
   const box = document.getElementById('monthTransactions');
-  if(dashState.view === 'income'){
-    const list = DB.payments.filter(p => p.jy === y && p.jm === m).sort((a,b)=>b.createdAt-a.createdAt);
-    if(list.length === 0) box.innerHTML = '<div class="empty">دریافتی در این ماه ثبت نشده</div>';
-    else {
-      box.innerHTML = list.map(p => {
-        const u = findUnit(p.unitId);
-        return '<div class="item"><div class="item-main"><div class="item-title">واحد ' + (u?u.num:'؟') + '</div>' +
-          '<div class="item-sub"><span>' + fmt(p.amount) + ' تومان</span><span>📅 ' + formatJalali(p.jy, p.jm, p.jd) + '</span>' +
-          (p.note?'<span>'+p.note+'</span>':'') + '</div></div></div>';
-      }).join('');
-    }
-  } else {
-    const list = DB.bills.filter(b => b.jy === y && b.jm === m).sort((a,b)=>b.createdAt-a.createdAt);
-    if(list.length === 0) box.innerHTML = '<div class="empty">پرداختی در این ماه ثبت نشده</div>';
-    else {
-      box.innerHTML = list.map(b => {
-        return '<div class="item"><div class="item-main"><div class="item-title">' + b.title + '</div>' +
-          '<div class="item-sub"><span>' + fmt(b.amount) + ' تومان</span><span>📅 ' + formatJalali(b.jy, b.jm, b.jd) + '</span>' +
-          '<span class="badge ' + (b.source==='fund'?'badge-blue':'badge-gray') + '">' + (b.source==='fund'?'از صندوق':'از واحدها') + '</span></div></div></div>';
-      }).join('');
-    }
+  const isInc = dashState.view === 'income';
+  const list = isInc ? inc : exp;
+  if(!list.length){
+    box.innerHTML = '<div class="empty"><div class="ico">' + (isInc ? '📥' : '📤') + '</div>' +
+      (isInc ? 'دریافتی در این ماه ثبت نشده' : 'پرداختی در این ماه ثبت نشده') + '</div>';
+    return;
   }
+  box.innerHTML = list.map(x => {
+    if(isInc){
+      const u = findUnit(x.unitId);
+      return '<div class="item"><div class="item-main"><div class="item-title">واحد ' + esc(u ? u.num : '؟') + '</div>' +
+        '<div class="item-sub"><span class="amt-in">+ ' + fmt(x.amount) + ' تومان</span><span>📅 ' + formatJalali(x.jy,x.jm,x.jd) + '</span>' +
+        (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</div></div></div>';
+    }
+    return '<div class="item"><div class="item-main"><div class="item-title">' + esc(x.title) + '</div>' +
+      '<div class="item-sub"><span class="amt-out">− ' + fmt(x.amount) + ' تومان</span><span>📅 ' + formatJalali(x.jy,x.jm,x.jd) + '</span>' +
+      '<span class="badge ' + (x.source === 'fund' ? 'badge-blue' : 'badge-gray') + '">' + (x.source === 'fund' ? 'از صندوق' : 'از محل واحدها') + '</span></div></div></div>';
+  }).join('') + '<div class="tx-total"><span>جمع کل</span><span>' + fmt(sumA(list)) + ' تومان</span></div>';
 }
 
 function renderUnits(){
@@ -1104,7 +1163,7 @@ function renderUnits(){
 function renderBills(){
   const box = document.getElementById('billsList');
   if(DB.bills.length === 0){
-    box.innerHTML = '<div class="empty"><div class="ico">📄</div>هزینه‌ای ثبت نشده</div>';
+    box.innerHTML = '<div class="empty"><div class="ico">📄</div>پرداختی ثبت نشده</div>';
     return;
   }
   box.innerHTML = [...DB.bills].sort((a,b)=>b.createdAt-a.createdAt).map(b => {
@@ -1186,6 +1245,7 @@ function renderReminders(){
 }
 function renderResidentLinks(){
   const box = document.getElementById('residentLinks');
+  if(!box) return;
   if(DB.units.length === 0){
     box.innerHTML = '<div class="hint">ابتدا واحد اضافه کنید.</div>';
     return;
@@ -1352,197 +1412,155 @@ function clearAll(){
 }
 
 /* =========================================================
-   PDF (Redesigned)
+   REPORTS (HTML tables -> A4 pages -> PDF)
 ========================================================= */
-async function exportPDF(){
-  if(!window.jspdf) return toast('کتابخانه PDF بارگذاری نشده');
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
-  const type = document.getElementById('rType').value;
-  
-  const font = 'Tahoma, Vazirmatn, sans-serif';
-  const margin = 15;
-  let y = 20;
+const RPT = { type: 'full_month' };
+function fillReportSelects(){
+  const t = todayJalali(), ys = [];
+  for(let y = t.jy - 3; y <= t.jy + 1; y++) ys.push(y);
+  document.getElementById('rYear').innerHTML = ys.map(y => '<option value="' + y + '">' + faNum(y) + '</option>').join('');
+  document.getElementById('rMonth').innerHTML = JALALI_MONTHS.map((n, i) => '<option value="' + (i+1) + '">' + n + '</option>').join('');
+  document.getElementById('rYear').value = t.jy; document.getElementById('rMonth').value = t.jm;
+}
+function pickReport(t){
+  RPT.type = t;
+  document.querySelectorAll('.rtile').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.getElementById('rPeriod').style.display = (t === 'full_month' || t === 'yearly') ? 'flex' : 'none';
+  document.getElementById('rMonthWrap').style.display = t === 'full_month' ? 'block' : 'none';
+}
 
-  // Helpers for Canvas (Persian Text)
-  function faCanvas(text, size, bold, color, align, maxWidth){
-    const c = document.createElement('canvas');
-    const scale = 4;
-    const ctx = c.getContext('2d');
-    ctx.font = (bold?'bold ':'') + (size*scale) + 'px ' + font;
-    
-    // Handle wrapping if maxWidth provided
-    let lines = [text];
-    if(maxWidth){
-      const words = text.split(' ');
-      lines = [];
-      let currentLine = '';
-      words.forEach(word => {
-        const testLine = currentLine ? currentLine + ' ' + word : word;
-        const metrics = ctx.measureText(testLine);
-        if(metrics.width > maxWidth && currentLine){
-          lines.push(currentLine);
-          currentLine = word;
-        } else {
-          currentLine = testLine;
-        }
-      });
-      if(currentLine) lines.push(currentLine);
-    }
+const pill = (t, c) => '<span class="rp rp-' + c + '">' + t + '</span>';
+const unitNum = id => { const u = findUnit(id); return esc(u ? u.num : '؟'); };
+function cards(a){
+  return { h: 116, html: '<div class="rc-row">' + a.map(x =>
+    '<div class="rc rc-' + x[2] + '"><div class="rc-l">' + x[0] + '</div><div class="rc-v">' + x[1] + '</div><div class="rc-u">' + (x[3] || 'تومان') + '</div></div>').join('') + '</div>' };
+}
+function tableB(title, cols, rows, total){
+  if(!rows.length) return { h: 84, html: '<div class="rn"><div class="rt-title">' + title + '</div><div>موردی برای نمایش وجود ندارد</div></div>' };
+  if(total){ total.tot = true; rows = rows.concat([total]); }
+  return { title, cols, rows };
+}
+const incB = (list, title) => tableB(title,
+  [['ردیف',8,'c'],['واحد',14,'c'],['تاریخ',20,'c'],['توضیحات',34,'r'],['مبلغ (تومان)',24,'c']],
+  list.map((p,i) => [faNum(i+1), unitNum(p.unitId), formatJalali(p.jy,p.jm,p.jd), esc(p.note) || '—', '<span class="g">' + fmt(p.amount) + '</span>']),
+  ['','','','جمع کل', fmt(sumA(list))]);
+const expB = (list, title) => tableB(title,
+  [['ردیف',8,'c'],['عنوان',32,'r'],['تاریخ',18,'c'],['محل پرداخت',18,'c'],['مبلغ (تومان)',24,'c']],
+  list.map((b,i) => [faNum(i+1), esc(b.title), formatJalali(b.jy,b.jm,b.jd), b.source === 'fund' ? pill('صندوق','b') : pill('محل واحدها','o'), '<span class="r">' + fmt(b.amount) + '</span>']),
+  ['','','','جمع کل', fmt(sumA(list))]);
+function unitB(title, up){
+  let tot = 0;
+  const rows = DB.units.map((u,i) => {
+    const d = unitDebt(u.id, up); if(d > 0) tot += d;
+    return [faNum(i+1), esc(u.num), faNum(u.people), d > 0 ? '<span class="r">' + fmt(d) + '</span>' : '—', d > 0 ? pill('بدهکار','r') : pill('تسویه','g')];
+  });
+  return tableB(title, [['ردیف',8,'c'],['واحد',16,'c'],['تعداد نفرات',18,'c'],['بدهی (تومان)',30,'c'],['وضعیت',28,'c']], rows, ['','','جمع بدهی', fmt(tot), '']);
+}
 
-    const lineHeight = size * scale * 1.4;
-    c.width = maxWidth ? maxWidth + 20 : Math.ceil(ctx.measureText(text).width) + 40;
-    c.height = lines.length * lineHeight + 20;
-    
-    const c2 = c.getContext('2d');
-    c2.font = (bold?'bold ':'') + (size*scale) + 'px ' + font;
-    c2.fillStyle = color || '#000';
-    c2.textBaseline = 'top';
-    c2.direction = 'rtl';
-    c2.textAlign = align || 'right';
-    
-    lines.forEach((line, i) => {
-      const x = (align === 'center') ? c.width/2 : (align === 'right' ? c.width - 10 : 10);
-      c2.fillText(line, x, 10 + (i * lineHeight));
+function buildReport(type){
+  const y = +document.getElementById('rYear').value, m = +document.getElementById('rMonth').value;
+  if(type === 'full_month'){
+    const up = { jy:y, jm:m, jd:jalaliMonthLength(y,m) };
+    const inc = DB.payments.filter(p => p.jy===y && p.jm===m).sort((a,b) => keyD(a)-keyD(b));
+    const exp = DB.bills.filter(b => b.jy===y && b.jm===m).sort((a,b) => keyD(a)-keyD(b));
+    return { title:'گزارش ماهانه', sub: JALALI_MONTHS[m-1] + ' ' + faNum(y), blocks:[
+      cards([['دریافتی‌های ماه', fmt(sumA(inc)), 'g'], ['پرداختی‌های ماه', fmt(sumA(exp)), 'r'], ['موجودی صندوق', fmt(fundBalance(up)), 'b'], ['بدهی واحدها', fmt(totalDebt(up)), 'o']]),
+      incB(inc,'دریافتی‌ها'), expB(exp,'پرداختی‌ها'), unitB('وضعیت واحدها تا پایان ماه', up)] };
+  }
+  if(type === 'yearly'){
+    const up = { jy:y, jm:12, jd:jalaliMonthLength(y,12) };
+    const inc = DB.payments.filter(p => p.jy===y).sort((a,b) => keyD(a)-keyD(b));
+    const exp = DB.bills.filter(b => b.jy===y).sort((a,b) => keyD(a)-keyD(b));
+    const rows = JALALI_MONTHS.map((n,i) => {
+      const a = sumA(inc.filter(p => p.jm===i+1)), b = sumA(exp.filter(p => p.jm===i+1)), d = a - b;
+      return [n, '<span class="g">' + fmt(a) + '</span>', '<span class="r">' + fmt(b) + '</span>', '<span class="' + (d < 0 ? 'r' : 'b') + '">' + fmt(d) + '</span>'];
     });
-    
-    return { data: c.toDataURL('image/png'), w: c.width, h: c.height };
+    return { title:'گزارش سالانه', sub:'سال ' + faNum(y), blocks:[
+      cards([['جمع دریافتی‌ها', fmt(sumA(inc)), 'g'], ['جمع پرداختی‌ها', fmt(sumA(exp)), 'r'], ['موجودی صندوق', fmt(fundBalance(up)), 'b'], ['بدهی واحدها', fmt(totalDebt(up)), 'o']]),
+      tableB('خلاصه ماه‌به‌ماه', [['ماه',22,'c'],['دریافتی (تومان)',26,'c'],['پرداختی (تومان)',26,'c'],['اختلاف (تومان)',26,'c']], rows, ['جمع سال', fmt(sumA(inc)), fmt(sumA(exp)), fmt(sumA(inc)-sumA(exp))]),
+      unitB('وضعیت واحدها تا پایان سال', up), incB(inc,'ریز دریافتی‌های سال'), expB(exp,'ریز پرداختی‌های سال')] };
   }
-  
-  function addFa(text, size, bold, color, y, x, maxW, align){
-    const r = faCanvas(text, size, bold, color, align, maxW);
-    const imgW = Math.min(maxW || 180, r.w / 4); // Scale down from canvas pixels
-    const imgH = (r.h / r.w) * imgW;
-    doc.addImage(r.data, 'PNG', x, y, imgW, imgH);
-    return imgH;
-  }
-
-  // --- Header ---
-  doc.setFillColor(59, 130, 246);
-  doc.rect(0, 0, 210, 30, 'F');
-  
-  const titleMap = {
-    'debtors': 'گزارش بدهکاران',
-    'fund': 'گردش صندوق',
-    'bills': 'ریز هزینه‌ها',
-    'full': 'گزارش جامع سالانه',
-    'full_month': 'گزارش ماهانه'
-  };
-  let title = titleMap[type] || 'گزارش';
-  
-  addFa(title, 18, true, '#ffffff', 8, 105, 100, 'center');
-  addFa(DB.settings.name || 'ساختمان من', 12, false, '#dbeafe', 5, 10, 60);
-  addFa('تاریخ: ' + new Date().toLocaleDateString('fa-IR'), 10, false, '#dbeafe', 20, 10, 60);
-
-  y = 40;
-  
-  function drawTable(headers, rows, colWidths){
-    if(!doc.autoTable) return;
-    doc.autoTable({
-      startY: y,
-      head: [headers],
-      body: rows,
-      styles: { font: 'vazirmatn', fontSize: 10, cellPadding: 3, halign: 'center', valign: 'middle' },
-      headStyles: { fillColor: [59, 130, 246], textColor: '#fff', fontStyle: 'bold' },
-      alternateRowStyles: { fillColor: [248, 250, 252] },
-      margin: { left: margin, right: margin },
-      tableWidth: 'wrap',
-      columnStyles: colWidths,
-      didDrawPage: function (data) {
-        y = data.cursor.y;
-      }
-    });
-    y = doc.lastAutoTable.finalY + 10;
-  }
-  
-  // Need to register Vazirmatn font for autoTable (Simplified version)
-  // Since we can't easily load font, we fallback to drawing rows manually for better control
-  function drawRow(cells, isHeader){
-    if(y > 270){ doc.addPage(); y = 20; }
-    const rowH = 8;
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.2);
-    if(isHeader){
-      doc.setFillColor(59, 130, 246);
-      doc.rect(margin, y, 180, rowH, 'F');
-    } else {
-      doc.setFillColor(255, 255, 255);
-    }
-    
-    let x = 195; // RTL start
-    cells.forEach((cell, i) => {
-      const w = 180 / cells.length;
-      if(isHeader) {
-        addFa(cell, 9, true, '#ffffff', y + 2, x - w + 5, w - 10);
-      } else {
-        addFa(cell, 9, false, '#0f172a', y + 2, x - w + 5, w - 10);
-      }
-      x -= w;
-    });
-    doc.line(margin, y + rowH, 195, y + rowH);
-    y += rowH;
-  }
-
   if(type === 'debtors'){
-    y += 5;
-    addFa('لیست واحدهای بدهکار', 14, true, '#dc2626', y, 105, 180, 'center');
-    y += 12;
-    drawRow(['واحد', 'تعداد نفرات', 'مبلغ بدهی (تومان)'], true);
-    DB.units.forEach(u => {
-      const d = unitDebt(u.id);
-      if(d > 0) drawRow([u.num, faNum(u.people), fmt(d)], false);
-    });
-  } 
-  else if(type === 'full_month'){
-    const yDash = dashState.year;
-    const mDash = dashState.month || todayJalali().jm;
-    const monthName = JALALI_MONTHS[mDash - 1];
-    addFa('گزارش ماه ' + monthName + ' ' + faNum(yDash), 14, true, '#2563eb', y, 105, 180, 'center');
-    y += 10;
-    
-    // Incomes
-    addFa('دریافتی‌ها:', 12, true, '#16a34a', y, 195, 50);
-    y += 8;
-    drawRow(['واحد', 'تاریخ', 'مبلغ'], true);
-    DB.payments.filter(p => p.jy === yDash && p.jm === mDash).forEach(p => {
-      const u = findUnit(p.unitId);
-      drawRow([u?u.num:'?', formatJalali(p.jy,p.jm,p.jd), fmt(p.amount)], false);
-    });
-    y += 5;
-    
-    // Expenses
-    addFa('پرداختی‌ها:', 12, true, '#dc2626', y, 195, 50);
-    y += 8;
-    drawRow(['عنوان', 'تاریخ', 'مبلغ', 'منبع'], true);
-    DB.bills.filter(b => b.jy === yDash && b.jm === mDash).forEach(b => {
-      drawRow([b.title, formatJalali(b.jy,b.jm,b.jd), fmt(b.amount), b.source==='fund'?'صندوق':'واحدها'], false);
-    });
+    const ds = DB.units.map(u => ({u, d: unitDebt(u.id)})).filter(x => x.d > 0).sort((a,b) => b.d - a.d);
+    const tot = ds.reduce((t,x) => t + x.d, 0);
+    return { title:'گزارش بدهکاران', sub:'تا تاریخ ' + formatJalali(todayJalali().jy, todayJalali().jm, todayJalali().jd), blocks:[
+      cards([['تعداد واحدهای بدهکار', faNum(ds.length), 'r', 'واحد'], ['جمع کل بدهی', fmt(tot), 'o']]),
+      tableB('لیست واحدهای بدهکار', [['ردیف',8,'c'],['واحد',16,'c'],['تعداد نفرات',18,'c'],['تلفن',26,'c'],['بدهی (تومان)',32,'c']],
+        ds.map((x,i) => [faNum(i+1), esc(x.u.num), faNum(x.u.people), esc(x.u.phone) || '—', '<span class="r">' + fmt(x.d) + '</span>']), ['','','','جمع کل', fmt(tot)])] };
   }
-  else if(type === 'full'){
-    y += 5;
-    addFa('وضعیت کلی ساختمان', 14, true, '#2563eb', y, 105, 180, 'center');
-    y += 12;
-    addFa('موجودی صندوق: ' + fmt(fundBalance()) + ' تومان', 11, false, '#0f172a', y, 195, 100); y += 8;
-    addFa('کل بدهی: ' + fmt(totalDebt()) + ' تومان', 11, false, '#dc2626', y, 195, 100); y += 12;
-    
-    drawRow(['واحد', 'نفرات', 'بدهی'], true);
-    DB.units.forEach(u => {
-      const d = unitDebt(u.id);
-      drawRow([u.num, faNum(u.people), d>0?fmt(d):'تسویه'], false);
-    });
-  }
-  else if(type === 'fund'){
-    y += 5;
-    addFa('گردش مالی صندوق', 14, true, '#2563eb', y, 105, 180, 'center');
-    y += 12;
-    drawRow(['شرح', 'مبلغ (تومان)'], true);
-    drawRow(['موجودی فعلی', fmt(fundBalance())], false);
-    drawRow(['کل دریافتی‌ها', fmt(DB.payments.reduce((s,p)=>s+p.amount,0))], false);
-    drawRow(['کل هزینه‌ها', fmt(DB.bills.reduce((s,b)=>s+b.amount,0))], false);
-  }
+  const ev = [];
+  DB.payments.forEach(p => ev.push({ k:keyD(p), c:p.createdAt, p, inn:p.amount, out:0, txt:'دریافت از واحد ' + unitNum(p.unitId) + (p.note ? ' — ' + esc(p.note) : '') }));
+  DB.bills.filter(b => b.source === 'fund').forEach(b => ev.push({ k:keyD(b), c:b.createdAt, p:b, inn:0, out:b.amount, txt:esc(b.title) }));
+  ev.sort((a,b) => a.k - b.k || a.c - b.c);
+  let bal = 0;
+  const rows = ev.map((e,i) => { bal += e.inn - e.out;
+    return [faNum(i+1), formatJalali(e.p.jy,e.p.jm,e.p.jd), e.txt, e.inn ? '<span class="g">' + fmt(e.inn) + '</span>' : '—', e.out ? '<span class="r">' + fmt(e.out) + '</span>' : '—', '<span class="b">' + fmt(bal) + '</span>']; });
+  const ti = ev.reduce((t,e) => t + e.inn, 0), to = ev.reduce((t,e) => t + e.out, 0);
+  return { title:'گردش صندوق', sub:'تمام دریافتی‌ها و پرداختی‌های از محل صندوق', blocks:[
+    cards([['موجودی فعلی', fmt(ti - to), 'b'], ['کل دریافتی‌ها', fmt(ti), 'g'], ['کل پرداختی از صندوق', fmt(to), 'r']]),
+    tableB('ریز گردش', [['ردیف',7,'c'],['تاریخ',16,'c'],['شرح',29,'r'],['دریافتی',16,'c'],['پرداختی',16,'c'],['مانده',16,'c']], rows, ['','','جمع کل', fmt(ti), fmt(to), fmt(ti - to)])] };
+}
 
-  doc.save('report-' + type + '-' + Date.now() + '.pdf');
-  toast('PDF دانلود شد');
+function paginate(blocks){
+  const pages = []; let cur = [], left = 860;
+  const nl = () => { pages.push(cur); cur = []; left = 940; };
+  blocks.forEach(b => {
+    if(!b.rows){ if(left < b.h) nl(); cur.push(b); left -= b.h; return; }
+    let i = 0, first = true; const n = b.rows.length;
+    while(i < n){
+      const th = first && b.title ? 44 : 0;
+      if(left < th + 38 + 34 + 24){ nl(); continue; }
+      const take = Math.min(n - i, Math.floor((left - th - 38 - 24) / 34));
+      cur.push({ cols:b.cols, rows:b.rows.slice(i, i + take), title: th ? b.title : '' });
+      left -= th + 38 + take * 34 + 24; i += take; first = false;
+      if(i < n) nl();
+    }
+  });
+  if(cur.length) pages.push(cur);
+  return pages;
+}
+function tableHTML(b){
+  const al = a => a === 'r' ? 'right' : 'center';
+  return (b.title ? '<div class="rt-title">' + b.title + '</div>' : '') + '<div class="rt-box"><table class="rt"><colgroup>' +
+    b.cols.map(c => '<col style="width:' + c[1] + '%">').join('') + '</colgroup><thead><tr>' +
+    b.cols.map(c => '<th>' + c[0] + '</th>').join('') + '</tr></thead><tbody>' +
+    b.rows.map(r => '<tr' + (r.tot ? ' class="tot"' : '') + '>' + r.map((c,i) => '<td style="text-align:' + al(b.cols[i][2]) + '">' + c + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+}
+function pageHTML(rp, blocks, i, n){
+  const name = esc(DB.settings.name || 'ساختمان من'), t = todayJalali();
+  const head = i === 0
+    ? '<div class="rh"><div class="rh-logo">' + (DB.settings.logo ? '<img src="' + DB.settings.logo + '">' : '🏢') + '</div>' +
+      '<div class="rh-tx"><div class="rh-b">' + name + '</div><div class="rh-t">' + rp.title + '</div><div class="rh-s">' + rp.sub + '</div></div>' +
+      '<div class="rh-d">تاریخ صدور<br><b>' + formatJalali(t.jy,t.jm,t.jd) + '</b></div></div>'
+    : '<div class="rh2"><span>' + name + '</span><span>' + rp.title + ' — ' + rp.sub + '</span></div>';
+  return '<div class="rpt-page">' + head + '<div class="rb">' + blocks.map(b => b.rows ? tableHTML(b) : b.html).join('') + '</div>' +
+    '<div class="rf"><span>تولید شده با هزینه‌ساز</span><span>صفحه ' + faNum(i+1) + ' از ' + faNum(n) + '</span></div></div>';
+}
+
+async function exportPDF(){
+  if(!window.jspdf || !window.html2canvas) return toast('کتابخانه PDF بارگذاری نشده (اتصال اینترنت لازم است)');
+  const rp = buildReport(RPT.type), pages = paginate(rp.blocks);
+  toast('در حال ساخت PDF…');
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-10000px;top:0;direction:rtl';
+  host.innerHTML = pages.map((p,i) => pageHTML(rp, p, i, pages.length)).join('');
+  document.body.appendChild(host);
+  try{
+    await new Promise(r => setTimeout(r, 200));
+    await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 300));
+    const doc = new window.jspdf.jsPDF({ unit:'mm', format:'a4', compress:true });
+    const els = host.querySelectorAll('.rpt-page');
+    for(let i = 0; i < els.length; i++){
+      const c = await html2canvas(els[i], { scale:2, backgroundColor:'#ffffff', useCORS:true, windowWidth:794 });
+      if(i) doc.addPage();
+      doc.addImage(c.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, 210, 297);
+    }
+    doc.save('report-' + RPT.type + '-' + Date.now() + '.pdf');
+    toast('PDF آماده شد');
+  }catch(e){ console.warn(e); toast('خطا در ساخت PDF'); }
+  finally{ host.remove(); }
 }
 
 /* =========================================================
@@ -1552,36 +1570,26 @@ window.addEventListener('hashchange', handleRoute);
 
 function boot(){
   loadDB();
-  
-  // تنظیم تاریخ امروز برای داشبورد
-  const today = todayJalali();
-  dashState.year = today.jy;
-  dashState.month = today.jm;
-  dashState.view = 'income';
-
-  // پر کردن سلکتورها (فقط اگر خالی باشن)
   fillDateSelects();
-  
-  // پر کردن سلکتور سال داشبورد و ست کردن مقدار
-  const dy = document.getElementById('dashYear');
-  const years = [];
-  for(let y = today.jy - 2; y <= today.jy + 1; y++) years.push(y);
-  dy.innerHTML = years.map(y => '<option value="' + y + '">' + faNum(y) + '</option>').join('');
-  dy.value = today.jy;
-
-  // رندر نهایی
-  renderAll();
-  
-  // Event Listeners
+  // Listeners for date selectors
   ['pYear','pMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('pYear','pMonth','pDay')));
   ['bYear','bMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('bYear','bMonth','bDay')));
   
-  // شروع روتینگ
-  handleRoute();
+  // Dashboard init
+  const today = todayJalali();
+  dashState.year = today.jy;
+  dashState.month = today.jm;
+  renderAll();
   
+  handleRoute();
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e));
   }
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
 }
 </script>
 </body>
