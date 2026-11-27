@@ -507,6 +507,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
       <div class="card-title">🏢 اطلاعات ساختمان</div>
       <div class="field"><label>نام ساختمان</label><input class="input" id="setName" onchange="saveSetting('name',this.value)"></div>
       <div class="field"><label>شماره کارت مدیر</label><input class="input" id="setCard" dir="ltr" style="text-align:left" onchange="saveSetting('card',this.value)"></div>
+      <div class="field"><label>موجودی اولیه صندوق (تومان)</label><input class="input" id="setOpening" type="text" inputmode="numeric" placeholder="۰" onchange="saveSetting('openingFund',toNum(this.value))"><div class="hint" style="margin-top:6px">موجودی نقدی صندوق قبل از شروع استفاده از این برنامه. این مبلغ به موجودی صندوق و گزارش‌ها اضافه می‌شود.</div></div>
       <div class="field"><label>لوگو</label><input class="input" type="file" accept="image/*" onchange="uploadLogo(event)"></div>
       <div id="logoPreview" style="display:none;margin-top:8px">
         <img id="logoImg" style="width:60px;height:60px;border-radius:12px;object-fit:cover">
@@ -683,6 +684,7 @@ function applySettings(){
     ? faNum(DB.units.length) + ' واحد' : 'مدیریت هزینه‌ها';
   document.getElementById('setName').value = DB.settings.name || '';
   document.getElementById('setCard').value = DB.settings.card || '';
+  document.getElementById('setOpening').value = DB.settings.openingFund ? DB.settings.openingFund : '';
   document.querySelectorAll('.theme-opt').forEach(b=>{
     b.classList.toggle('active', b.dataset.t === DB.settings.theme);
   });
@@ -1033,7 +1035,7 @@ function fundBalance(upToJalali){
       }
     }
   });
-  return paid - fromFund;
+  return (DB.settings.openingFund || 0) + paid - fromFund;
 }
 function totalBills(upToJalali){
   let sum = 0;
@@ -1335,6 +1337,7 @@ function saveSetting(key, value){
   DB.settings[key] = value;
   saveDB(); applySettings();
   if(key === 'name') toast('نام ذخیره شد');
+  if(key === 'openingFund'){ renderAll(); toast('موجودی اولیه صندوق ذخیره شد'); }
 }
 function setTheme(t){ DB.settings.theme = t; saveDB(); applySettings(); }
 function uploadLogo(e){
@@ -1492,13 +1495,15 @@ function buildReport(type){
   DB.payments.forEach(p => ev.push({ k:keyD(p), c:p.createdAt, p, inn:p.amount, out:0, txt:'دریافت از واحد ' + unitNum(p.unitId) + (p.note ? ' — ' + esc(p.note) : '') }));
   DB.bills.filter(b => b.source === 'fund').forEach(b => ev.push({ k:keyD(b), c:b.createdAt, p:b, inn:0, out:b.amount, txt:esc(b.title) }));
   ev.sort((a,b) => a.k - b.k || a.c - b.c);
-  let bal = 0;
+  const open = DB.settings.openingFund || 0;
+  let bal = open;
   const rows = ev.map((e,i) => { bal += e.inn - e.out;
     return [faNum(i+1), formatJalali(e.p.jy,e.p.jm,e.p.jd), e.txt, e.inn ? '<span class="g">' + fmt(e.inn) + '</span>' : '—', e.out ? '<span class="r">' + fmt(e.out) + '</span>' : '—', '<span class="b">' + fmt(bal) + '</span>']; });
+  if(open) rows.unshift(['','—','موجودی اولیه صندوق','—','—','<span class="b">' + fmt(open) + '</span>']);
   const ti = ev.reduce((t,e) => t + e.inn, 0), to = ev.reduce((t,e) => t + e.out, 0);
   return { title:'گردش صندوق', sub:'تمام دریافتی‌ها و پرداختی‌های از محل صندوق', blocks:[
-    cards([['موجودی فعلی', fmt(ti - to), 'b'], ['کل دریافتی‌ها', fmt(ti), 'g'], ['کل پرداختی از صندوق', fmt(to), 'r']]),
-    tableB('ریز گردش', [['ردیف',7,'c'],['تاریخ',16,'c'],['شرح',29,'r'],['دریافتی',16,'c'],['پرداختی',16,'c'],['مانده',16,'c']], rows, ['','','جمع کل', fmt(ti), fmt(to), fmt(ti - to)])] };
+    cards([['موجودی فعلی', fmt(open + ti - to), 'b'], ['کل دریافتی‌ها', fmt(ti), 'g'], ['کل پرداختی از صندوق', fmt(to), 'r']]),
+    tableB('ریز گردش', [['ردیف',7,'c'],['تاریخ',16,'c'],['شرح',29,'r'],['دریافتی',16,'c'],['پرداختی',16,'c'],['مانده',16,'c']], rows, ['','','جمع کل', fmt(ti), fmt(to), fmt(open + ti - to)])] };
 }
 
 function paginate(blocks){
