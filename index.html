@@ -311,7 +311,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
     <div class="card" style="padding:12px">
       <div class="row" style="align-items:center;margin-bottom:10px">
         <div style="flex:0.4">
-          <select class="input" id="dashYear" onchange="renderDashboard()" style="padding:8px;font-size:.9rem"></select>
+          <select class="input" id="dashYear" onchange="onDashYearChange(this.value)" style="padding:8px;font-size:.9rem"></select>
         </div>
         <div style="flex:1;font-weight:700;text-align:left;color:var(--muted);font-size:.9rem">
           گزارش ماهانه
@@ -319,7 +319,6 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
       </div>
       <div class="month-scroll" id="monthTabs"></div>
     </div>
-
     <div class="stats">
       <div class="stat"><div class="stat-label">موجودی صندوق (کل)</div><div class="stat-value blue" id="stFund">۰</div></div>
       <div class="stat"><div class="stat-label">کل بدهی واحدها</div><div class="stat-value red" id="stDebt">۰</div></div>
@@ -603,18 +602,29 @@ function loadDB(){
       DB.bills = p.bills || [];
       DB.payments = p.payments || [];
       DB.settings = Object.assign(DB.settings, p.settings || {});
-      // Migrate old data if needed (check if bills have jy/jm/jd)
+      
+      // مهاجرت داده‌های قدیمی (اگر تاریخ ندارند، تاریخ امروز را بگیرند)
+      const today = todayJalali();
+      
       DB.bills.forEach(b => {
-        if(!b.jy){
+        if(!b.jy || !b.jm || !b.jd){
           const d = new Date(b.createdAt || Date.now());
           const j = gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
           b.jy = j.jy; b.jm = j.jm; b.jd = j.jd;
         }
       });
+      
+      DB.payments.forEach(pay => {
+        if(!pay.jy || !pay.jm || !pay.jd){
+          const d = new Date(pay.createdAt || Date.now());
+          const j = gregorianToJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
+          pay.jy = j.jy; pay.jm = j.jm; pay.jd = j.jd;
+        }
+      });
     }
   }catch(e){ console.warn('loadDB error', e); }
   applySettings();
-  renderAll();
+  // حذف فراخوانی renderAll از اینجا، چون boot خودش انجام میده
 }
 function saveDB(){
   try{ localStorage.setItem('sakhteman_db', JSON.stringify(DB)); }
@@ -659,6 +669,7 @@ function nav(id){
   document.querySelectorAll('.nav-item').forEach(n => {
     n.classList.toggle('active', n.dataset.nav === id);
   });
+  // فقط در داشبورد و پرداخت‌ها FAB نمایش داده شود
   document.getElementById('fab').style.display = (id === 'dashboard' || id === 'payments') ? 'grid' : 'none';
   closeDrawer();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -971,35 +982,40 @@ function renderAll(){
 
 function renderDashboard(){
   const ySel = document.getElementById('dashYear');
-  if(!ySel.options.length) return;
   
-  if(!dashState.year) dashState.year = parseInt(ySel.value, 10);
-  if(ySel.value != dashState.year) dashState.year = parseInt(ySel.value, 10);
+  // اگر مقدار سال تغییر کرده، آن را سینک کن
+  if (ySel && ySel.value) {
+    dashState.year = parseInt(ySel.value, 10);
+  }
+
+  // اگر ماه هنوز انتخاب نشده، ماه جاری را انتخاب کن
+  if (!dashState.month) {
+    dashState.month = todayJalali().jm;
+  }
   
-  // Render Month Tabs
+  // رندر تب‌های ماه
   const tabs = document.getElementById('monthTabs');
   tabs.innerHTML = JALALI_MONTHS.map((m, i) => {
     return '<button class="month-tab ' + (dashState.month === i+1 ? 'active' : '') + 
            '" onclick="setDashMonth(' + (i+1) + ')">' + m + '</button>';
   }).join('');
 
-  // Stats
+  // محاسبه تاریخ پایان ماه انتخاب شده
   const selectedYear = dashState.year;
-  const selectedMonth = dashState.month || todayJalali().jm;
-  
+  const selectedMonth = dashState.month;
   const upTo = { jy: selectedYear, jm: selectedMonth, jd: jalaliMonthLength(selectedYear, selectedMonth) };
   
+  // آپدیت آمار
   document.getElementById('stFund').textContent = fmt(fundBalance());
   document.getElementById('stDebt').textContent = fmt(totalDebt(upTo));
   
-  // Month Income/Expense
   const monthIncome = DB.payments.filter(p => p.jy === selectedYear && p.jm === selectedMonth).reduce((s,p)=>s+p.amount, 0);
   const monthExpense = DB.bills.filter(b => b.jy === selectedYear && b.jm === selectedMonth).reduce((s,b)=>s+b.amount, 0);
   
   document.getElementById('stMonthIncome').textContent = fmt(monthIncome);
   document.getElementById('stMonthExpense').textContent = fmt(monthExpense);
 
-  // Unit Overview
+  // آپدیت وضعیت واحدها
   const ov = document.getElementById('unitOverview');
   if(DB.units.length === 0){
     ov.innerHTML = '<div class="empty"><div class="ico">🏢</div>هنوز واحدی اضافه نشده</div>';
@@ -1012,8 +1028,13 @@ function renderDashboard(){
     }).join('');
   }
 
-  // Transactions List
+  // لیست تراکنش‌ها
   renderMonthTransactions(selectedYear, selectedMonth);
+}
+
+function onDashYearChange(val) {
+  dashState.year = parseInt(val, 10);
+  renderDashboard();
 }
 
 function setDashMonth(m){
@@ -1531,26 +1552,36 @@ window.addEventListener('hashchange', handleRoute);
 
 function boot(){
   loadDB();
-  fillDateSelects();
-  // Listeners for date selectors
-  ['pYear','pMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('pYear','pMonth','pDay')));
-  ['bYear','bMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('bYear','bMonth','bDay')));
   
-  // Dashboard init
+  // تنظیم تاریخ امروز برای داشبورد
   const today = todayJalali();
   dashState.year = today.jy;
   dashState.month = today.jm;
-  document.getElementById('dashYear').value = today.jy;
+  dashState.view = 'income';
+
+  // پر کردن سلکتورها (فقط اگر خالی باشن)
+  fillDateSelects();
   
+  // پر کردن سلکتور سال داشبورد و ست کردن مقدار
+  const dy = document.getElementById('dashYear');
+  const years = [];
+  for(let y = today.jy - 2; y <= today.jy + 1; y++) years.push(y);
+  dy.innerHTML = years.map(y => '<option value="' + y + '">' + faNum(y) + '</option>').join('');
+  dy.value = today.jy;
+
+  // رندر نهایی
+  renderAll();
+  
+  // Event Listeners
+  ['pYear','pMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('pYear','pMonth','pDay')));
+  ['bYear','bMonth'].forEach(id => document.getElementById(id).addEventListener('change', () => refreshDaySelect('bYear','bMonth','bDay')));
+  
+  // شروع روتینگ
   handleRoute();
+  
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e));
   }
-}
-if(document.readyState === 'loading'){
-  document.addEventListener('DOMContentLoaded', boot);
-} else {
-  boot();
 }
 </script>
 </body>

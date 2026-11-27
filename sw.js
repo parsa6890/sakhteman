@@ -1,4 +1,4 @@
-const CACHE = 'sakhteman-v4';
+const CACHE = 'sakhteman-v5';
 const CORE = [
   './',
   './index.html',
@@ -40,3 +40,4 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
+
