@@ -1,4 +1,4 @@
-const CACHE = 'sakhteman-v3';
+const CACHE = 'sakhteman-v4';
 const CORE = [
   './',
   './index.html',
